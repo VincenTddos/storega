@@ -55,5 +55,16 @@ const flows=[
   {id:'f_api',type:'function',z:T,name:'API 回應',func:fn('api.js'),outputs:1,timeout:0,noerr:0,initialize:'',finalize:'',libs:[],x:390,y:y+20,wires:[['h_resp']]},
   {id:'h_resp',type:'http response',z:T,name:'JSON',statusCode:'',headers:{},x:570,y:y+20,wires:[]},
 ];
+/* 編輯器裡的位置：一條流程一排，互不重疊（上面各節點的 x、y 以這裡為準） */
+const POS={c_title:[330,40],sga_broker:[180,100],d_events:[460,100],
+  m_in:[180,200],f_fusion:[460,200],o_state:[790,160],o_alert:[790,220],d_alert:[760,280],o_cmd:[840,360],
+  i_hb:[150,300],f_hb:[460,300],
+  i_k:[150,400],i_know:[150,450],m_btn:[200,500],f_btn:[480,500],f_k:[450,420],
+  i_hour:[160,600],f_hour:[450,600],w_csv:[790,600],
+  i_day:[150,700],f_day:[460,700],o_hist:[800,680],w_hist:[810,740],
+  i_hload:[180,800],r_hist:[460,800],c_hist:[470,860],f_hparse:[780,830],
+  i_cfg:[180,960],f_cfg:[460,960],
+  c_api:[430,1060],m_apistate:[180,1120],f_apistore:[460,1120],h_state:[170,1200],h_hist:[180,1250],f_api:[450,1220],h_resp:[750,1220]};
+for(const n of flows)if(POS[n.id])[n.x,n.y]=POS[n.id];else if(n.x)throw new Error('POS 缺少 '+n.id);
 fs.writeFileSync(path.join(__dirname,'flows.json'),JSON.stringify(flows,null,2)+'\n');
 console.log(`flows.json：${flows.length} 個節點`);

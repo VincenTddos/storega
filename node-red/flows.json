@@ -12,7 +12,7 @@
     "name": "StoreGA：MQTT broker、感測融合、心跳、自動校正、整點紀錄",
     "info": "所有主題格式見 docs/mqtt.md",
     "x": 330,
-    "y": 20,
+    "y": 40,
     "wires": []
   },
   {
@@ -32,7 +32,7 @@
     "dburl": "",
     "usetls": false,
     "x": 180,
-    "y": 140,
+    "y": 100,
     "wires": [
       [
         "d_events"
@@ -52,7 +52,7 @@
     "complete": "payload",
     "targetType": "msg",
     "x": 460,
-    "y": 140,
+    "y": 100,
     "wires": []
   },
   {
@@ -97,8 +97,8 @@
     "rap": true,
     "rh": 0,
     "inputs": 0,
-    "x": 160,
-    "y": 220,
+    "x": 180,
+    "y": 200,
     "wires": [
       [
         "f_fusion"
@@ -117,8 +117,8 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 420,
-    "y": 220,
+    "x": 460,
+    "y": 200,
     "wires": [
       [
         "o_state"
@@ -146,8 +146,8 @@
     "correl": "",
     "expiry": "",
     "broker": "sga_client",
-    "x": 700,
-    "y": 180,
+    "x": 790,
+    "y": 160,
     "wires": []
   },
   {
@@ -164,7 +164,7 @@
     "correl": "",
     "expiry": "",
     "broker": "sga_client",
-    "x": 700,
+    "x": 790,
     "y": 220,
     "wires": []
   },
@@ -179,8 +179,8 @@
     "tostatus": false,
     "complete": "payload.title",
     "targetType": "msg",
-    "x": 680,
-    "y": 260,
+    "x": 760,
+    "y": 280,
     "wires": []
   },
   {
@@ -197,8 +197,8 @@
     "correl": "",
     "expiry": "",
     "broker": "sga_client",
-    "x": 730,
-    "y": 300,
+    "x": 840,
+    "y": 360,
     "wires": []
   },
   {
@@ -219,7 +219,7 @@
     "payload": "",
     "payloadType": "date",
     "x": 150,
-    "y": 360,
+    "y": 300,
     "wires": [
       [
         "f_hb"
@@ -238,7 +238,7 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 400,
+    "x": 460,
     "y": 300,
     "wires": [
       [
@@ -265,7 +265,7 @@
     "payload": "",
     "payloadType": "date",
     "x": 150,
-    "y": 380,
+    "y": 400,
     "wires": [
       [
         "f_k"
@@ -290,7 +290,7 @@
     "payload": "now",
     "payloadType": "str",
     "x": 150,
-    "y": 420,
+    "y": 450,
     "wires": [
       [
         "f_k"
@@ -310,8 +310,8 @@
     "rap": true,
     "rh": 0,
     "inputs": 0,
-    "x": 180,
-    "y": 460,
+    "x": 200,
+    "y": 500,
     "wires": [
       [
         "f_btn"
@@ -330,8 +330,8 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 420,
-    "y": 460,
+    "x": 480,
+    "y": 500,
     "wires": [
       [
         "f_k"
@@ -350,8 +350,8 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 390,
-    "y": 380,
+    "x": 450,
+    "y": 420,
     "wires": [
       [
         "o_cmd"
@@ -376,7 +376,7 @@
     "payload": "",
     "payloadType": "date",
     "x": 160,
-    "y": 500,
+    "y": 600,
     "wires": [
       [
         "f_hour"
@@ -395,8 +395,8 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 390,
-    "y": 460,
+    "x": 450,
+    "y": 600,
     "wires": [
       [
         "w_csv"
@@ -414,8 +414,8 @@
     "createDir": true,
     "overwriteFile": "false",
     "encoding": "utf8",
-    "x": 620,
-    "y": 460,
+    "x": 790,
+    "y": 600,
     "wires": [
       []
     ]
@@ -438,7 +438,7 @@
     "payload": "",
     "payloadType": "date",
     "x": 150,
-    "y": 580,
+    "y": 700,
     "wires": [
       [
         "f_day"
@@ -462,8 +462,8 @@
     "topic": "",
     "payload": "",
     "payloadType": "date",
-    "x": 170,
-    "y": 580,
+    "x": 180,
+    "y": 800,
     "wires": [
       [
         "r_hist"
@@ -482,8 +482,8 @@
     "sendError": false,
     "encoding": "utf8",
     "allProps": false,
-    "x": 410,
-    "y": 580,
+    "x": 460,
+    "y": 800,
     "wires": [
       [
         "f_hparse"
@@ -499,8 +499,8 @@
       "r_hist"
     ],
     "uncaught": false,
-    "x": 410,
-    "y": 620,
+    "x": 470,
+    "y": 860,
     "wires": [
       [
         "f_hparse"
@@ -519,8 +519,8 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 620,
-    "y": 580,
+    "x": 780,
+    "y": 830,
     "wires": [
       [
         "f_day"
@@ -539,8 +539,8 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 400,
-    "y": 540,
+    "x": 460,
+    "y": 700,
     "wires": [
       [
         "o_hist"
@@ -564,8 +564,8 @@
     "correl": "",
     "expiry": "",
     "broker": "sga_client",
-    "x": 660,
-    "y": 540,
+    "x": 800,
+    "y": 680,
     "wires": []
   },
   {
@@ -579,8 +579,8 @@
     "createDir": true,
     "overwriteFile": "true",
     "encoding": "utf8",
-    "x": 660,
-    "y": 580,
+    "x": 810,
+    "y": 740,
     "wires": [
       []
     ]
@@ -602,8 +602,8 @@
     "topic": "",
     "payload": "",
     "payloadType": "date",
-    "x": 170,
-    "y": 640,
+    "x": 180,
+    "y": 960,
     "wires": [
       [
         "f_cfg"
@@ -622,8 +622,8 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 400,
-    "y": 620,
+    "x": 460,
+    "y": 960,
     "wires": [
       [
         "o_cmd"
@@ -637,7 +637,7 @@
     "name": "RESTful API：GET /api/state、GET /api/history（給手機、Excel 或其他系統用 HTTP 取資料）",
     "info": "",
     "x": 430,
-    "y": 740,
+    "y": 1060,
     "wires": []
   },
   {
@@ -653,8 +653,8 @@
     "rap": true,
     "rh": 0,
     "inputs": 0,
-    "x": 160,
-    "y": 780,
+    "x": 180,
+    "y": 1120,
     "wires": [
       [
         "f_apistore"
@@ -673,8 +673,8 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 390,
-    "y": 780,
+    "x": 460,
+    "y": 1120,
     "wires": [
       []
     ]
@@ -688,8 +688,8 @@
     "method": "get",
     "upload": false,
     "swaggerDoc": "",
-    "x": 160,
-    "y": 860,
+    "x": 170,
+    "y": 1200,
     "wires": [
       [
         "f_api"
@@ -705,8 +705,8 @@
     "method": "get",
     "upload": false,
     "swaggerDoc": "",
-    "x": 170,
-    "y": 900,
+    "x": 180,
+    "y": 1250,
     "wires": [
       [
         "f_api"
@@ -725,8 +725,8 @@
     "initialize": "",
     "finalize": "",
     "libs": [],
-    "x": 390,
-    "y": 880,
+    "x": 450,
+    "y": 1220,
     "wires": [
       [
         "h_resp"
@@ -740,8 +740,8 @@
     "name": "JSON",
     "statusCode": "",
     "headers": {},
-    "x": 570,
-    "y": 880,
+    "x": 750,
+    "y": 1220,
     "wires": []
   }
 ]

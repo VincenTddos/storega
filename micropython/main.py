@@ -7,6 +7,7 @@
 import gc
 import json
 import socket
+import struct
 import time
 
 import machine
@@ -163,6 +164,20 @@ class Board:
             return None, None
 
 
+def sntp_ms():
+    """向 NTP 伺服器問時間，回傳 1970 年起的毫秒。ntptime 只到秒，量延遲不夠用。"""
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.settimeout(1)
+        t0 = now_ms()
+        s.sendto(b"\x1b" + 47 * b"\0", socket.getaddrinfo(getattr(config, "NTP_HOST", "pool.ntp.org"), 123)[0][-1])
+        m = s.recv(48)
+        sec, frac = struct.unpack("!II", m[40:48])
+        return (sec - 2208988800) * 1000 + (frac * 1000 >> 32) + since(t0) // 2
+    finally:
+        s.close()
+
+
 # ---- 網路 ------------------------------------------------------------------------
 class Net:
     def __init__(self):
@@ -175,6 +190,7 @@ class Net:
         self.wifi_was = False
         self.on_cmd = None
         self.clock_ok = False
+        self.base = None
 
     def wifi_up(self):
         """不等待：沒連上就請它連，下一圈再看。這樣斷網時感測器和閘門不會停。"""
@@ -210,18 +226,16 @@ class Net:
     def sync_clock(self):
         try:
             import ntptime
-            ntptime.settime()
+            ntptime.settime()       # 設定板子時鐘（只到秒），換日用
             self.clock_ok = True
+            self.base = (sntp_ms(), now_ms())   # 毫秒對時，算延遲用
         except Exception as e:
             print("NTP 校時失敗：", e)
 
     def epoch_ms(self):
-        if not self.clock_ok:
-            return 0
-        t = time.time()
-        if t < 946684800:  # ESP32 的 MicroPython 從 2000 年起算，換成 1970 年起算
-            t += 946684800
-        return t * 1000
+        if not self.base:
+            return 0                # 還沒對時：協定規定送 0，網頁就不算延遲
+        return self.base[0] + since(self.base[1])
 
     def connect_mqtt(self):
         from umqtt.simple import MQTTClient
