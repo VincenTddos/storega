@@ -117,11 +117,20 @@ Node-RED 也訂閱了 `sga/+/+`，所以儀表板送出的指令它都看得到�
 
 儀表板收到 `sga/system/state` 時，規則、告警與 k 都以 Node-RED 為準，自己不再判斷；沒有 Node-RED（例如 `npm run demo` 的本機 broker）時才由儀表板判斷。
 
+## RESTful API（Node-RED 提供，給不懂 MQTT 的系統用）
+
+| 方法與路徑 | 回傳 |
+| --- | --- |
+| `GET http://<電腦 IP>:1880/api/state` | 和 `sga/system/state` 同一份 JSON；Node-RED 剛啟動、還沒有狀態時回 `503` |
+| `GET http://<電腦 IP>:1880/api/history` | `{ days: [每日摘要…], ts }`，最多 30 天 |
+
+只能讀，不能下指令（指令一律走 MQTT，才有帳號密碼與 `ack`）。目前沒有登入，只適合區網使用。
+
 ## QoS 與保留訊息
 
 | 訊息 | QoS | retain | 為什麼 |
 | --- | --- | --- | --- |
-| 板子上行（counter、wifi、radar、status） | 0 | 否 | 每 2–5 秒就有新的一則，而且 `in`／`out`／`checkout` 是**累計值**：掉一則，下一則就補回來，不需要重送。PubSubClient 也只能用 QoS 0 發布。掉了多少看 `seq` |
+| 板子上行（counter、wifi、radar、status） | 0 | 否 | 每 2–5 秒就有新的一則，而且 `in`／`out`／`checkout` 是**累計值**：掉一則，下一則就補回來，不需要重送。C++ 版用的 PubSubClient 也只能用 QoS 0 發布。掉了多少看 `seq` |
 | 遺言 `{"online":false}` | 1 | 否 | 斷線通知一定要送到 |
 | 指令 `sga/{node}/cmd` | 1 | 否 | 儀表板以 QoS 1 發、板子以 QoS 1 訂閱；再加上 `ack` 確認有執行 |
 | `sga/system/state`、`online`、`history` | 0／1 | 是 | 新打開的儀表板一連上就拿到最新狀態，不用等下一則 |

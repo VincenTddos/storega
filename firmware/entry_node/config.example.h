@@ -19,7 +19,7 @@
 #define PIN_TM_CLK     22
 #define PIN_TM_DIO     21
 #define PIN_LED        4    // WS2812 資料線
-#define LED_COUNT      14
+#define LED_COUNT      8
 #define PIN_SERVO      13   // SG90 訊號線
 #define PIN_DHT        15
 #define PIN_BUTTON     26   // 校正按鈕，另一腳接 GND

@@ -45,7 +45,15 @@ const flows=[
   {id:'w_hist',type:'file',z:T,name:'storega-history.json',filename:'storega-history.json',filenameType:'str',appendNewline:false,createDir:true,overwriteFile:'true',encoding:'utf8',x:660,y:y+40,wires:[[]]},
 
   {id:'i_cfg',type:'inject',z:T,name:'部署時下發上限',props:[{p:'payload'}],repeat:'',crontab:'',once:true,onceDelay:'5',topic:'',payload:'',payloadType:'date',x:170,y:row()+20,wires:[['f_cfg']]},
-  {id:'f_cfg',type:'function',z:T,name:'上限 → entry-01',func:"const st=flow.get('sga');const cap=(st&&st.capacity)||Number(env.get('STOREGA_CAPACITY'))||40;\nreturn {topic:'sga/entry-01/cmd',payload:{action:'capacity',value:cap}};",outputs:1,timeout:0,noerr:0,initialize:'',finalize:'',libs:[],x:400,y,wires:[['o_cmd']]}
+  {id:'f_cfg',type:'function',z:T,name:'上限 → entry-01',func:"const st=flow.get('sga');const cap=(st&&st.capacity)||Number(env.get('STOREGA_CAPACITY'))||40;\nreturn {topic:'sga/entry-01/cmd',payload:{action:'capacity',value:cap}};",outputs:1,timeout:0,noerr:0,initialize:'',finalize:'',libs:[],x:400,y,wires:[['o_cmd']]},
+
+  {id:'c_api',type:'comment',z:T,name:'RESTful API：GET /api/state、GET /api/history（給手機、Excel 或其他系統用 HTTP 取資料）',info:'',x:430,y:row()+40,wires:[]},
+  {id:'m_apistate',type:'mqtt in',z:T,name:'sga/system/state',topic:'sga/system/state',qos:'0',datatype:'json',broker:C,nl:false,rap:true,rh:0,inputs:0,x:160,y:row(),wires:[['f_apistore']]},
+  {id:'f_apistore',type:'function',z:T,name:'記下最新狀態',func:"flow.set('sgaApiState',msg.payload);\nreturn null;",outputs:1,timeout:0,noerr:0,initialize:'',finalize:'',libs:[],x:390,y,wires:[[]]},
+  {id:'h_state',type:'http in',z:T,name:'GET /api/state',url:'/api/state',method:'get',upload:false,swaggerDoc:'',x:160,y:row(),wires:[['f_api']]},
+  {id:'h_hist',type:'http in',z:T,name:'GET /api/history',url:'/api/history',method:'get',upload:false,swaggerDoc:'',x:170,y:y+40,wires:[['f_api']]},
+  {id:'f_api',type:'function',z:T,name:'API 回應',func:fn('api.js'),outputs:1,timeout:0,noerr:0,initialize:'',finalize:'',libs:[],x:390,y:y+20,wires:[['h_resp']]},
+  {id:'h_resp',type:'http response',z:T,name:'JSON',statusCode:'',headers:{},x:570,y:y+20,wires:[]},
 ];
 fs.writeFileSync(path.join(__dirname,'flows.json'),JSON.stringify(flows,null,2)+'\n');
 console.log(`flows.json：${flows.length} 個節點`);

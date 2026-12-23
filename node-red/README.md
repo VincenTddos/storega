@@ -52,6 +52,10 @@ httpStatic: [{ path: '/絕對路徑/storega/dashboard', root: '/dashboard/' }],
 
 再雙擊 Aedes 節點，WebSocket 改成「綁定路徑」`/mqtt`。打開 `http://<電腦 IP>:1880/dashboard/`，儀表板會自動建議 `ws://<電腦 IP>:1880/mqtt`（https 頁面則是 `wss://…/mqtt`）；Node-RED 編輯器仍在 `http://<電腦 IP>:1880/`。
 
+## RESTful API
+
+部署後，同一個網路內的手機或電腦可以直接用瀏覽器打開 `http://<電腦 IP>:1880/api/state`（整店狀態）和 `/api/history`（每日摘要）。程式在 `functions/api.js`，格式見 `docs/mqtt.md`。
+
 ## 修改 flow 的程式
 
 function 節點的程式放在 `functions/*.js`，比較好讀也能測試。改完執行：

@@ -629,5 +629,119 @@
         "o_cmd"
       ]
     ]
+  },
+  {
+    "id": "c_api",
+    "type": "comment",
+    "z": "sga_tab",
+    "name": "RESTful API：GET /api/state、GET /api/history（給手機、Excel 或其他系統用 HTTP 取資料）",
+    "info": "",
+    "x": 430,
+    "y": 740,
+    "wires": []
+  },
+  {
+    "id": "m_apistate",
+    "type": "mqtt in",
+    "z": "sga_tab",
+    "name": "sga/system/state",
+    "topic": "sga/system/state",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "sga_client",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 780,
+    "wires": [
+      [
+        "f_apistore"
+      ]
+    ]
+  },
+  {
+    "id": "f_apistore",
+    "type": "function",
+    "z": "sga_tab",
+    "name": "記下最新狀態",
+    "func": "flow.set('sgaApiState',msg.payload);\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 780,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "h_state",
+    "type": "http in",
+    "z": "sga_tab",
+    "name": "GET /api/state",
+    "url": "/api/state",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 160,
+    "y": 860,
+    "wires": [
+      [
+        "f_api"
+      ]
+    ]
+  },
+  {
+    "id": "h_hist",
+    "type": "http in",
+    "z": "sga_tab",
+    "name": "GET /api/history",
+    "url": "/api/history",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 170,
+    "y": 900,
+    "wires": [
+      [
+        "f_api"
+      ]
+    ]
+  },
+  {
+    "id": "f_api",
+    "type": "function",
+    "z": "sga_tab",
+    "name": "API 回應",
+    "func": "// RESTful API：讓其他系統（手機、Excel、別組的程式）不用懂 MQTT 也能用 HTTP GET 拿到資料。\n//   GET /api/state    整店狀態（和 sga/system/state 同一份，Node-RED 每秒更新）\n//   GET /api/history  過去最多 30 天的每日摘要\n// 狀態來源：flow 的 sgaApiState，由「記下最新狀態」節點從 sga/system/state 存進來。\nmsg.headers = { 'Content-Type': 'application/json; charset=utf-8', 'Access-Control-Allow-Origin': '*' };\nconst path = (msg.req && msg.req.path) || '';\nif (path.endsWith('/history')) {\n  msg.payload = { days: flow.get('sgaHistory') || [], ts: Date.now() };\n  return msg;\n}\nconst s = flow.get('sgaApiState');\nif (!s) {\n  msg.statusCode = 503;\n  msg.payload = { error: '還沒有整店狀態：請確認入口板子已連上，或稍等一秒再試' };\n  return msg;\n}\nmsg.payload = s;\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 880,
+    "wires": [
+      [
+        "h_resp"
+      ]
+    ]
+  },
+  {
+    "id": "h_resp",
+    "type": "http response",
+    "z": "sga_tab",
+    "name": "JSON",
+    "statusCode": "",
+    "headers": {},
+    "x": 570,
+    "y": 880,
+    "wires": []
   }
 ]

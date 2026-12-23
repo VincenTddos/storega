@@ -34,6 +34,15 @@ test('heartbeat: offline after 15 s of silence, back online once',()=>{
   send(h,'sga/zone-B/status',{rssi:-58});[o]=h.run('heartbeat.js',{});assert.equal(o[0].payload.key,'on-zone-B');
 });
 
+test('REST API: 503 before any state, then the latest state and history as JSON',()=>{
+  const h=harness();
+  let r=h.run('api.js',{req:{path:'/api/state'}});assert.equal(r.statusCode,503);
+  h.ctx.sgaApiState={occupancy:7,capacity:10};h.ctx.sgaHistory=[{date:'2026-12-22',entries:30}];
+  r=h.run('api.js',{req:{path:'/api/state'}});assert.equal(r.payload.occupancy,7);assert.equal(r.statusCode,undefined);
+  assert.match(r.headers['Content-Type'],/application\/json/);
+  r=h.run('api.js',{req:{path:'/api/history'}});assert.equal(r.payload.days[0].entries,30);
+});
+
 test('last will marks a board offline immediately',()=>{
   const h=harness();send(h,'sga/zone-D/status',{rssi:-50});send(h,'sga/zone-D/status',{online:false});
   assert.equal(h.ctx.sga.nodes['zone-D'].last,0);

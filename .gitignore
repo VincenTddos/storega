@@ -3,3 +3,6 @@ node_modules/
 *.log
 .node-red-data/
 firmware/**/build/
+micropython/config.py
+micropython/storega_state.json
+__pycache__/

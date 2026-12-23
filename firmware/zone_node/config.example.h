@@ -10,7 +10,7 @@
 #define OTA_PASSWORD   "change-me"       // 無線更新韌體的密碼；不需要 OTA 就刪掉這一行
 #define NODE_ID        "zone-A"          // zone-A / zone-B / zone-C / zone-D
 #define FW_VERSION     "1.4.0"
-#define HAS_RADAR      1                  // C 區沒有裝 LD2410 就設 0
+#define HAS_RADAR      0                  // 期末材料沒有 LD2410；有裝才設 1
 
 // Wi-Fi 監聽
 #define HASH_SALT      "change-me-per-store"   // 每間店換一組，MAC 雜湊後無法反推，也無法跨店比對

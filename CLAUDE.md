@@ -13,8 +13,8 @@
 
 ## 共同的協定
 
-`docs/mqtt.md` 是唯一的協定說明。改任何一邊的訊息格式，四個地方要一起改並跑測試：
-`firmware/common/storega_core.h`（JSON 產生）、`tools/fake-nodes.js`（模擬板子）、`node-red/functions/fusion.js`、`dashboard/assets/js/model.js` 的 `onMqtt()`。每則上行訊息都帶 `seq`/`ts`；板子負責的指令帶 `id`，要在 `sga/<node>/ack` 回覆。
+`docs/mqtt.md` 是唯一的協定說明。改任何一邊的訊息格式，五個地方要一起改並跑測試：
+`firmware/common/storega_core.h`（JSON 產生）、`micropython/storega_logic.py`＋`main.py`、`tools/fake-nodes.js`（模擬板子）、`node-red/functions/fusion.js`、`dashboard/assets/js/model.js` 的 `onMqtt()`。每則上行訊息都帶 `seq`/`ts`；板子負責的指令帶 `id`，要在 `sga/<node>/ack` 回覆。
 
 ## 儀表板（`dashboard/assets/js/`，依載入順序）
 
@@ -35,6 +35,7 @@
 
 - 純邏輯都在 `common/storega_core.h`（不呼叫 Arduino API）；`common/storega_net.h` 放兩種板子共用的網路程式（登入、`seq`/`ts`、指令回覆、看門狗、OTA）。**改 `common/` 之後要跑 `sh firmware/sync-common.sh`**，因為 Arduino 只編譯 sketch 資料夾內的檔案，每個 sketch 有一份副本；`firmware/test/run.sh` 會檢查副本是否同步。
 - `firmware/test/mock/` 是簡化的 Arduino 標頭檔，只用來做語法檢查，不代表真實 API 的全部行為。
+- 課程指定用 MicroPython，入口節點另有 `micropython/`（課程 v3 接線：紅外線＋超音波判斷方向）。`storega_logic.py` 是 `storega_core.h` 的 Python 版，改規則時兩邊一起改；`python3 micropython/test_logic.py` 測試。網路重連不可以卡住主迴圈（斷網時仍要計數與關閘）。
 - `config.h` 不進 git；範本是 `config.example.h`，儀表板「設定 → 韌體設定」也能產生。
 
 ## Node-RED（`node-red/`）
